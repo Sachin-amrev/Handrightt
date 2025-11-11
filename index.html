@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwriting PDF Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Handwriting PDF Demo</h1>
+            <p class="description">Upload a handwriting image, add text, and generate a PDF with your custom font styling.</p>
+        </header>
+
+        <form id="demoForm">
+            <div class="form-group">
+                <label for="fileInput">Upload Handwriting Image</label>
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept="image/*" aria-label="Upload handwriting image">
+                    <div class="file-input-box">
+                        <div class="file-input-text">
+                            <strong>Click to upload</strong> or drag and drop<br>
+                            <span style="font-size: 0.85rem; color: #999;">PNG, JPG, GIF up to 10MB</span>
+                        </div>
+                    </div>
+                </div>
+                <img id="imagePreview" class="image-preview" style="display: none; margin-top: 1rem;" alt="Preview">
+            </div>
+
+            <div class="form-group">
+                <label for="textInput">Enter Text</label>
+                <textarea id="textInput" placeholder="Type your text here..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="fontSelect">Select Font</label>
+                <select id="fontSelect">
+                    <option value="Arial">Arial</option>
+                    <option value="Times New Roman">Times New Roman</option>
+                    <option value="Courier New">Courier New</option>
+                    <option value="Georgia">Georgia</option>
+                    <option value="Verdana">Verdana</option>
+                    <option value="Helvetica">Helvetica</option>
+                    <option value="Comic Sans MS">Comic Sans MS</option>
+                    <option value="Trebuchet MS">Trebuchet MS</option>
+                </select>
+            </div>
+
+            <div class="form-group preview-section">
+                <label>Preview</label>
+                <div class="preview-canvas-container">
+                    <canvas id="previewCanvas"></canvas>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <button type="button" id="generateBtn" class="btn">Generate PDF</button>
+                <div id="downloadArea" class="download-link-area"></div>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
